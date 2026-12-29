@@ -342,6 +342,18 @@ document.querySelectorAll('thead th[data-key]').forEach(th=>{
   });
 });
 
+// Pesquisa vinda do atalho: ...Roupas-/?q=texto
+(function(){
+  try{
+    const q = new URLSearchParams(location.search).get('q');
+    if(q){
+      searchInput.value = q;
+      state.search = q;
+      searchClearBtn.classList.add('show');
+    }
+  }catch(e){}
+})();
+
 async function initData(){
   countEl.textContent = 'A carregar...';
   try{
